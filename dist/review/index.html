@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DOMUS · Prototype guide and coverage</title>
+    <link rel="icon" href="../assets/mark.svg">
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      main {
+        width: min(94%, 1280px);
+        margin: 0 auto 10vh;
+      }
+      header {
+        padding: 25px 0;
+        flex-wrap: wrap;
+      }
+      p,
+      li {
+        max-width: 80ch;
+        line-height: 1.65;
+        margin: 10px 0;
+      }
+      h2,
+      h3 {
+        margin: 16px 0;
+      }
+      section {
+        margin-top: 20px;
+      }
+      td,
+      th {
+        white-space: normal;
+        min-width: 160px;
+        vertical-align: top;
+        text-align: left;
+      }
+      td:first-child,
+      th:first-child {
+        min-width: 128px;
+      }
+      td:last-child {
+        min-width: 240px;
+      }
+      th {
+        background: var(--wash);
+        position: sticky;
+        top: 0;
+      }
+      .table {
+        max-height: 70vh;
+        overflow: auto;
+      }
+      tr:hover {
+        background: var(--wash);
+      }
+      h1 {
+        font-size: clamp(30px, 3vw, 56px);
+      }
+      .guide {
+        background: #dfcffd;
+        border-radius: 26px;
+        padding: clamp(20px, 4vw, 55px);
+        margin-bottom: 22px;
+      }
+      .guide p {
+        color: #343043;
+      }
+      summary {
+        padding-block: 12px;
+      }
+      summary:before {
+        content: '+';
+      }
+      details[open] > summary:before {
+        content: '−';
+      }
+      #filters {
+        margin: 10px 0;
+        align-items: end;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="logo" href="../index.html"
+          ><img src="../assets/domus-logo-light.svg" alt="DOMUS"
+        /></a>
+        <div class="flex">
+          <a class="btn" href="../index.html">Open prototype</a
+          ><a class="btn primary" href="../DOMUS.zip" id="zip" download
+            >Download offline copy ↓</a
+          >
+        </div>
+      </header>
+      <div class="guide">
+        <h1>Prototype guide & coverage</h1>
+        <p>
+          Choose a role card on the public site. Inside the workspace, use the
+          selector below the logo to change identities. On a phone, open Menu
+          first. The avatar opens appearance settings and sample interface
+          states. Press / to search and Escape to close a panel.
+        </p>
+        <p>
+          The download includes the prototype and its test scripts. Extract it and follow README.md. Use fictional details only. Reload to reset the demo.
+        </p>
+      </div>
+      <div class="card">
+        <details open>
+          <summary>Try a connected workflow</summary>
+          <ol>
+            <li>
+              <b>Follow a payment.</b> As Primary Tenant, submit ₹15,000 in
+              Bills & payments. Switch to Finance Administrator and review the
+              evidence. Return to Primary Tenant for the receipt and updated
+              balance.
+            </li>
+            <li>
+              <b>Watch a grant change.</b> As Owner, open Permission Builder.
+              For Riya, uncheck assignment and workforce viewing together,
+              review and confirm. Switch to General Administrator. The workforce
+              directory disappears. Restore both permissions before continuing.
+            </li>
+            <li>
+              <b>Review a worker.</b> General Administrator → Workforce → Staff
+              & vendors → Electricians → Nikhil Rao → Assignments. Try the same
+              work order as Electrician, finish its checklist, submit a sample
+              note and review it as General Administrator.
+            </li>
+            <li>
+              <b>Arrange temporary cover.</b> Maintenance Supervisor → Handover
+              → Create pass. Keep the suggested start time. Authorize as General
+              Administrator, accept as Temporary handover, then request an
+              extension. Review as General Administrator. The recipient can hand
+              back the duty or the supervisor can recall it.
+            </li>
+            <li>
+              <b>Explore resident privacy.</b> Primary Tenant → My Home →
+              Private documents → Rental agreement → Versions. Switch to
+              Restricted occupant and compare the destinations. Try an
+              individual parking request through My household and review it as
+              General Administrator under Tenants.
+            </li>
+            <li>
+              <b>Check the gate.</b> As Security Guard, use C101 in Verify pass.
+              Check out Fresh Basket while its pass is expired. Under Community
+              Administrator, review a join request for Green Circle. The
+              independent group has no property authority.
+            </li>
+          </ol>
+        </details>
+        <details>
+          <summary>Design choices</summary>
+          <p>
+            The reference blends the prior DOMUS wordmark, locally bundled fonts
+            and Hugeicons with original illustrated assets. Lavender anchors the
+            public site. Warm amber signals ownership, lavender administration,
+            peach supervision, sage residence, blue gate duty, coral field work
+            and pink independent groups. Dark text remains on pastel zones. The
+            proposed styles use DM Sans, Geist and Instrument Serif, a compact
+            two-level header and motion that respects reduced-motion settings.
+          </p>
+        </details>
+        <details>
+          <summary>Prototype boundaries and open policies</summary>
+          <p>
+            This is a local browser simulation with sample roles. It has no
+            backend, secure session, production authorization, actual storage
+            connection, cloud processing, email, messaging service, payment
+            gateway, encryption guarantee or title change. Dates in sample
+            records use December 2026. Temporary passes use the actual clock in
+            India. Some deadlines, identity checks and approvals are scenario
+            transitions.
+          </p>
+          <p>
+            Dedicated flows demonstrate selected cases. Other modules offer
+            sample records, a request form, a limited preview or a design
+            destination only. Full exception handling, multi-party conflicts,
+            independent property hierarchies, cross-device state, assignment and
+            booking policies, notification delivery, file authorization,
+            workforce payroll, shared services, refunds and legal processes
+            remain incomplete. The advanced resource grant is a preview. The
+            editable grant covers selected actions. Community moderation,
+            household naming, future visual tokens and commercial terms remain
+            proposed.
+          </p>
+          <p>
+            This browser reference does not replace the Flutter/Dart application
+            or advance its roadmap. No production, server security, real
+            identity, payment, release, native platform or accessibility
+            certification tests were run.
+          </p>
+        </details>
+        <details>
+          <summary>What was tested</summary>
+          <p>
+            Headless Chromium using Playwright rendered the page and scenario
+            combinations at seven viewport widths, checking document overflow,
+            allowed route resolution and registered commands. A flow check found
+            a missing Emergency contacts tile in My Home. The issue was
+            corrected and retested. Visual samples included desktop, tablet,
+            mobile, both themes, role cards, management controls, gate
+            operations, workforce and My Home. Tests also exercised keyboard
+            search, dialog dismissal, opt-in defaults, validation and navigation
+            with reduced motion. No exhaustive screen-reader, assistive
+            technology or contrast audit was performed. See Layout checks and
+            Flow checks below.
+          </p>
+        </details>
+      </div>
+      <section class="card">
+        <h2>Reference explorer</h2>
+        <p>
+          Search the pages, role access and browser checks. Export matching rows as CSV.
+        </p>
+        <div class="flex" id="filters">
+          <label class="field">Table<select id="dataset"></select></label
+          ><label class="field grow"
+            >Filter records<input
+              type="search"
+              id="query"
+              placeholder="Search this table" /></label
+          ><button class="btn" id="download">Export CSV</button>
+        </div>
+        <p id="hint"></p>
+        <div class="between">
+          <b id="count" role="status"></b>
+          <div class="flex">
+            <button class="plain" id="prev">Previous</button
+            ><button class="plain" id="next">Next</button>
+          </div>
+        </div>
+        <div class="table" tabindex="0"><table></table></div>
+      </section>
+    </main>
+    <script src="data.js"></script>
+    <script>
+      const get = (s) => document.querySelector(s),
+        sel = get('#dataset'),
+        q = get('#query')
+      if (location.protocol === 'file:') get('#zip').hidden = true; else fetch('../DOMUS.zip', {method:'HEAD'}).then(r=>get('#zip').hidden=!r.ok).catch(()=>get('#zip').hidden=true)
+      for (const [key, [h, rows]] of Object.entries(tables))
+        sel.add(new Option(key + ' · ' + rows.length, key))
+      let start = 0,
+        filtered = [],
+        header = []
+      function refresh(reset = true) {
+        if (reset) start = 0
+        const [head, rows] = tables[sel.value]
+        header = head
+        get('#hint').textContent =
+          {
+            Pages:
+              'The list counts a route in each scenario separately. Demo includes read-only and partial pages. Profile popovers, individual dialogs and state variants are not separate routes.',
+            'Module access':
+              'Initial demonstration access, subject to later grant changes. A dash indicates no navigation entry.',
+          }[sel.value] || ''
+        filtered = rows.filter((r) =>
+          r.join(' ').toLowerCase().includes(q.value.toLowerCase()),
+        )
+        const table = get('table')
+        table.innerHTML = ''
+        for (let [i, r] of [
+          head,
+          ...filtered.slice(start, start + 30),
+        ].entries()) {
+          const tr = table.insertRow()
+          for (let v of r) {
+            let td = document.createElement(i ? 'td' : 'th')
+            td.textContent = v
+            tr.append(td)
+          }
+        }
+        get('#count').textContent = filtered.length
+          ? start +
+            1 +
+            '–' +
+            Math.min(start + 30, filtered.length) +
+            ' of ' +
+            filtered.length
+          : 'No matches'
+        get('#next').disabled = start + 30 >= filtered.length
+        get('#prev').disabled = start === 0
+        get('.table').scrollTo(0, 0)
+      }
+      sel.onchange = () => {
+        q.value = ''
+        refresh()
+      }
+      q.oninput = () => refresh()
+      get('#next').onclick = () => {
+        start += 30
+        refresh(false)
+      }
+      get('#prev').onclick = () => {
+        start -= 30
+        refresh(false)
+      }
+      get('#download').onclick = () => {
+        const csv = [header, ...filtered]
+          .map((row) =>
+            row
+              .map(
+                (v) =>
+                  '"' +
+                  String(v)
+                    .replace(/^[+=@-]/, "'$&")
+                    .replaceAll('"', '""') +
+                  '"',
+              )
+              .join(','),
+          )
+          .join('\r\n')
+        const a = document.createElement('a')
+        a.href = URL.createObjectURL(
+          new Blob(['\uFEFF' + csv], { type: 'text/csv' }),
+        )
+        a.download = sel.value + '.csv'
+        a.click()
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+      }
+      refresh()
+    </script>
+  </body>
+</html>

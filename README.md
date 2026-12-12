@@ -1,9 +1,18 @@
 # DOMUS UI prototype
 
-This repository preserves the DOMUS property dashboard prototype. The website is a static demo in `dist/`; serve it locally with `python -m http.server 8000 --directory dist`.
+This is the 12 December 2026 checkpoint of the seven-role DOMUS website demo. See [the guide](dist/README.md) for local setup and tests. Only fictional data should be used.
 
-Role switching is for exploration, not authentication. Payments are demonstrative and no real transactions are processed. Browser-local demo state may reset when storage is cleared.
+Run from the repository root with Python 3.
 
-The `checkpoint/domus-ui-2026-11-30` branch preserves the initial website version. Future versions will be saved to GitHub only after the owner asks to save them. The separate DOMUS repository is outside this repository's workflow.
+    python3 -m http.server 3000 --bind 127.0.0.1 --directory dist
 
-The Sites hosting identity is intentionally omitted. Bundled font and icon license notices remain in `dist/`.
+Open http://127.0.0.1:3000/ in a browser. The public guide includes the page inventory, role navigation and test results. Private project documentation is excluded.
+
+## Restore this version
+
+Create a fresh local branch from the checkpoint without overwriting any work.
+
+    git fetch origin
+    git switch -c restored-domus origin/checkpoint/domus-ui-2026-12-12
+
+Use the separate working branch for changes. The 30 November checkpoint and main branch remain independent.
