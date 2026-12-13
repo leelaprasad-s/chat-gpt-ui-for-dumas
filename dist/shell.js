@@ -37,35 +37,61 @@ function notices() {
     ...b.notices,
   ]
 }
+const workspaceMenu = () => btn(icon('menu'), 'menu', 'ib mobile', 'Menu')
+const workspaceScope = () =>
+  btn(
+    icon(role === 6 ? 'team' : 'building') +
+      '<span>' + siteName() + '</span>' +
+      icon('down', 14),
+    'scope',
+    'scope',
+  )
+const workspaceSearch = () =>
+  btn(
+    icon('search', 17) + '<span>Search</span><kbd>/</kbd>',
+    'search',
+    'search',
+    'Search workspace',
+  )
+function workspaceFooter() {
+  const initials = nameOf().split(' ').map((w) => w[0]).join('')
+  const profile = btn(
+    initials, 'profile', 'avatar',
+    initials + ' · Profile and appearance',
+  )
+  const alerts = btn(
+    icon('bell') + (read[scopeKey()] === notices().join() ? '' : '<i></i>'),
+    'bell',
+    'ib notify',
+    'Notifications',
+  )
+  const center = ib('action', 'center', 'Action Center')
+  return `<div class="portfolioFooter">${profile}${flex(alerts, center)}</div>`
+}
+function workspaceHeading(title, subtitle, action) {
+  const back = page === 'Overview' ? '' : ib('ArrowLeft01', 'backPage', 'Back')
+  const filters = supportsFilter() && !action.includes('data-do="filter"')
+    ? ib('filter', 'filter', 'Filter records')
+    : ''
+  return `<div class="heading portfolioHeading">
+    <div class="portfolioTitle">
+      ${workspaceMenu()}${back}
+      <div>
+        <div class="titleRow"><h1>${esc(title)}</h1>${favoriteButton()}</div>
+        ${subtitle ? '<p>' + esc(subtitle) + '</p>' : ''}
+      </div>
+    </div>
+    <div class="portfolioTools">${workspaceScope()}${workspaceSearch()}${filters}${action}</div>
+  </div>${chips()}`
+}
 function shell() {
-  const crumbs = crumbsUI()
   const current = activeChat()
   if (current) {
     viewer().unreadBoundary = isUnread(current) ? current.id : ''
     viewer().read[current.id] = Date.now()
   }
-  const profile = btn(
-    nameOf()
-      .split(' ')
-      .map((w) => w[0])
-      .join(''),
-    'profile',
-    'avatar',
-    'Profile and appearance',
-  )
-  const controls = flex(
-    ib('action', 'center', 'Action Center'),
-    btn(
-      icon('bell') + (read[scopeKey()] === notices().join() ? '' : '<i></i>'),
-      'bell',
-      'ib notify',
-      'Notifications',
-    ),
-    profile,
-  )
-  return `<div class="shell ${rail ? 'compact' : ''}"><aside>${side()}</aside><section class="desk"><header>${flex(btn(icon('menu'), 'menu', 'ib mobile', 'Menu'), btn(icon(role === 6 ? 'team' : 'building') + '<span>' + siteName() + '</span>' + icon('down', 14), 'scope', 'scope'))}${controls}</header>
- <div class="context">${page !== 'Overview' ? ib('ArrowLeft01', 'backPage', 'Back') : ''}${crumbs}${flex(favoriteButton(), btn(icon('search', 17) + '<span>Search</span><kbd>/</kbd>', 'search', 'search', 'Search workspace'), supportsFilter() ? ib('filter', 'filter', 'Filter records') : '')}</div>
- <main tabindex="-1" id="main" class="stack">${chips()}${view()}${page === 'Overview' && b.prefs[scene]?.shortcuts ? box('My shortcuts', quickRows()) : ''}</main></section>${dock()}</div>`
+  return `<div class="shell ${rail ? 'compact' : ''}"><aside>${side()}</aside><section class="desk">
+ <main tabindex="-1" id="main" class="stack">${view()}${page === 'Overview' && b.prefs[scene]?.shortcuts ? box('My shortcuts', quickRows()) : ''}</main></section>${dock()}</div>`
 }
 function draw() {
   document.documentElement.classList.toggle('dark', dark())
@@ -156,16 +182,17 @@ function overview() {
     )
   if (role === 0 || is('finance'))
     return (
-      head(
-        role ? 'Finance overview' : 'Portfolio overview',
-        '12 December 2026 · ' + nameOf(),
-        btn(
-          icon('building', 17) +
-            ' ' +
-            (role ? 'Collections' : 'View properties'),
-          role ? 'go:Collections' : 'go:Buildings & units',
-        ),
-      ) +
+      (role === 0
+        ? head(
+            titles[role],
+            '12 December 2026 · ' + nameOf(),
+            btn(icon('building', 17) + ' View properties', 'go:Buildings & units'),
+          )
+        : head(
+            'Finance overview',
+            '12 December 2026 · ' + nameOf(),
+            btn(icon('building', 17) + ' Collections', 'go:Collections'),
+          )) +
       split(
         banner(
           'Verified collections',
@@ -482,7 +509,12 @@ Object.assign(actions, {
   menu: () => pop('Navigation', side()),
   rail: () => {
     rail = !rail
-    draw()
+    const toggle = $('aside .portfolioLogo')
+    if (!toggle) return draw()
+    $('.shell').classList.toggle('compact', rail)
+    toggle.setAttribute('aria-expanded', String(!rail))
+    toggle.title = rail ? 'Expand sidebar' : 'Collapse sidebar'
+    toggle.setAttribute('aria-label', 'DOMUS · ' + toggle.title)
   },
   roles: () =>
     pop(

@@ -30,10 +30,8 @@ function channelMenu(g) {
     })
     .join('')
 }
-function communityPage(g, k) {
-  if (!channels(g).includes(k))
-    return empty('Access to this channel is unavailable.')
-  const title = flex(
+function groupHeading(g, title = 'Communities', subtitle, action) {
+  const group = flex(
     btn(scenePhoto(g.pic, 'thumb') + esc(g.title), gLink(g), 'groupTitle'),
     gBadge(g),
   )
@@ -41,9 +39,15 @@ function communityPage(g, k) {
     btn(icon('Layers01', 18) + ' Channels', 'channels:' + g.id),
     ib('InformationCircle', 'membershipInfo:' + g.id, 'Group information'),
   )
+  return head(title, subtitle, action) + `<div class="between groupHeader">${group}${menu}</div>`
+}
+function communityPage(g, k) {
+  if (!channels(g).includes(k))
+    return head('Communities') + empty('Access to this channel is unavailable.')
   if (k === 'home')
     return (
-      `<div class="clubHero"><div>${gBadge(g)}<h1>${esc(g.title)}</h1><p>${esc(g.purpose)}</p>${flex(...['feed', 'general', 'rules', 'settings'].filter((c) => channels(g).includes(c)).map((c) => groupTool(g, c)), btn(icon('Layers01', 18) + ' Channels', 'channels:' + g.id, 'miniLink'), ib('InformationCircle', 'membershipInfo:' + g.id, 'Group information'))}</div>${scenePhoto(g.pic)}</div>` +
+      head('Communities') +
+      `<div class="clubHero"><div>${gBadge(g)}<h2>${esc(g.title)}</h2><p>${esc(g.purpose)}</p>${flex(...['feed', 'general', 'rules', 'settings'].filter((c) => channels(g).includes(c)).map((c) => groupTool(g, c)), btn(icon('Layers01', 18) + ' Channels', 'channels:' + g.id, 'miniLink'), ib('InformationCircle', 'membershipInfo:' + g.id, 'Group information'))}</div>${scenePhoto(g.pic)}</div>` +
       '<div class="communityLayout"><div class="stack">' +
       feed(g, 'Latest', true) +
       '</div><div class="stack">' +
@@ -56,10 +60,11 @@ function communityPage(g, k) {
         : '') +
       '</div></div>'
     )
-  if (['general', 'chat', 'upkeep'].includes(k)) return groupChat(g, k)
-  const header = `<div class="between groupHeader">${title}${menu}</div>`
+  if (['general', 'chat', 'upkeep'].includes(k))
+    return head(g.title) + groupChat(g, k)
   const pages = {
     rules: () =>
+      groupHeading(g) +
       box(
         channelNames[k],
         ruleList(g) +
@@ -82,12 +87,14 @@ function communityPage(g, k) {
     appeals: () => reportQueue(g, true),
     settings: () => groupSettings(g),
     history: () =>
+      groupHeading(g) +
       box(
         'Administration history',
         g.history.map((t) => info(esc(t))).join('') ||
           empty('No changes recorded yet.'),
       ),
     resources: () =>
+      groupHeading(g) +
       box(
         'Community resources',
         row(
@@ -110,7 +117,7 @@ function communityPage(g, k) {
           ),
       ),
   }
-  return header + pages[k]()
+  return pages[k]()
 }
 function ruleList(g) {
   const list = [
@@ -191,10 +198,10 @@ function feed(g, f, short = false) {
           )
         : ''
   return (
-    '<div class="feed stack">' +
     (short
       ? ''
-      : head(f === 'Announcements' ? 'Announcements' : 'Group feed')) +
+      : groupHeading(g, f === 'Announcements' ? 'Announcements' : 'Group feed')) +
+    '<div class="feed stack">' +
     tools +
     (!short && path[1] !== 'news'
       ? tabs(['Latest', 'Announcements', 'Events', 'Discussions'], f, 'feedTab')
@@ -222,7 +229,8 @@ const eventRow = (g, e) =>
   )
 function eventsPage(g) {
   return (
-    head(
+    groupHeading(
+      g,
       'Events',
       '',
       allowedIn(g, 'events') ? primary('+ Event', 'addEvent') : '',
@@ -284,7 +292,8 @@ function discussion(notes, cmd) {
 }
 function pollPage(g) {
   return (
-    head(
+    groupHeading(
+      g,
       'Community polls',
       'Advisory only. Votes never approve spending or ownership changes.',
       allowedIn(g, 'polls') ? btn('+ Poll', 'addPoll') : '',
@@ -346,7 +355,8 @@ function pollPage(g) {
 }
 function ideas(g) {
   return (
-    head(
+    groupHeading(
+      g,
       'Development suggestions',
       'Feedback only · project funding is separate.',
       btn('+ Suggest', 'newIdea'),
@@ -371,7 +381,8 @@ function ideas(g) {
 }
 function helpBoard(g) {
   return (
-    head(
+    groupHeading(
+      g,
       'Ask & lend',
       'Coordinate within the group. Never share private addresses.',
       btn('+ New request', 'newHelp'),
@@ -425,9 +436,9 @@ function marketList() {
     ) + '<div class="noItems">No matching listings</div>'
   )
 }
-function marketplace() {
+function marketplace(g) {
   return (
-    head('Marketplace', 'Illustrative prices · fictional inquiries only') +
+    groupHeading(g, 'Marketplace', 'Illustrative prices · fictional inquiries only') +
     flex(
       field(
         'Search listings',
@@ -445,7 +456,8 @@ function marketplace() {
 }
 function appreciation(g) {
   return (
-    head(
+    groupHeading(
+      g,
       'Kudos',
       'A little appreciation goes a long way.',
       btn(icon('Star') + ' Give thanks', 'thank'),
@@ -801,7 +813,8 @@ function membersPage(g) {
       k !== 'occupant',
   )
   return (
-    head(
+    groupHeading(
+      g,
       'Members',
       g.type < 2
         ? 'Automatic verified membership · one entry per person'
@@ -845,7 +858,8 @@ function membersPage(g) {
 }
 function invitationPage(g) {
   return (
-    head(
+    groupHeading(
+      g,
       'Invitations',
       'Guest limits, eligibility and verification rules remain open.',
     ) +
@@ -868,7 +882,7 @@ function groupSettings(g) {
     permissions =
       g.type < 2 ? ['Managers'] : ['Managers', 'Moderators', 'Members']
   return (
-    head('Group settings', 'Proposed permissions · this group only') +
+    groupHeading(g, 'Group settings', 'Proposed permissions · this group only') +
     split(
       box(
         'Information',
@@ -939,7 +953,8 @@ const myReports = (g, own) =>
     )
 function reportQueue(g, own = false) {
   return (
-    head(
+    groupHeading(
+      g,
       own ? 'My reports & appeals' : 'Moderation center',
       'Proposed review process · reporter details withheld',
       own ? btn('Raise concern', 'reportItem:group:0') : '',

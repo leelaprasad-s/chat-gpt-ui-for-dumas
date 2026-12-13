@@ -75,7 +75,9 @@ const tile = (t, d, i, c) =>
     'tile',
   )
 const head = (t, sub = '', act = '') =>
-  `<div class="heading"><div><h1>${esc(t)}</h1>${sub ? '<p>' + esc(sub) + '</p>' : ''}</div>${act}</div>`
+  page
+    ? workspaceHeading(t, sub, act)
+    : `<div class="heading"><div><h1>${esc(t)}</h1>${sub ? '<p>' + esc(sub) + '</p>' : ''}</div>${act}</div>`
 function pop(title, body, drawer = false) {
   modal.className = drawer ? 'drawer' : ''
   modal.innerHTML = `<div class="between"><h2 id="modalTitle">${esc(title)}</h2>${ib('close', 'close', 'Close')}</div>${body}`

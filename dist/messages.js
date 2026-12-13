@@ -290,8 +290,12 @@ function chatRows() {
 function inbox() {
   const v = viewer(),
     c = activeChat()
-  const list = `<section class="chatList"><div class="between"><h1>Messages</h1>${flex(ib('Settings01', 'go:Messaging privacy', 'Messaging privacy'), btn(icon('ChatAdd01', 20), 'newChat', 'ib primary', 'New message'))}</div><label class="chatSearch">${icon('search', 17)}<input value="${esc(inboxQuery)}" placeholder="Search conversations" aria-label="Search conversations" id="inboxSearch" oninput="inboxQuery=this.value;document.getElementById('chatRows').innerHTML=chatRows()"></label>${flex(...filterList.slice(0, 3).map((t) => btn(t, 'inboxTab:' + t, 'chip ' + (v.inbox === t ? 'chosen' : ''))), btn(icon('filter', 16) + (filterList.indexOf(v.inbox) > 2 ? ' ' + v.inbox : ''), 'inboxFilters', 'chip', 'More inbox filters'))}<div id="chatRows">${chatRows()}</div></section>`
-  return `<div class="mailbox ${c ? 'reading' : ''}">${list}${c ? conversation(c) : '<div class="chooseChat">' + art(6) + '<h2>Your conversations</h2>' + info('Choose a chat or start a conversation with an approved connection.') + primary('New message', 'newChat') + inboxLimits() + '</div>'}</div>`
+  const tools = flex(
+    ib('Settings01', 'go:Messaging privacy', 'Messaging privacy'),
+    btn(icon('ChatAdd01', 20), 'newChat', 'ib primary', 'New message'),
+  )
+  const list = `<section class="chatList"><label class="chatSearch">${icon('search', 17)}<input value="${esc(inboxQuery)}" placeholder="Search conversations" aria-label="Search conversations" id="inboxSearch" oninput="inboxQuery=this.value;document.getElementById('chatRows').innerHTML=chatRows()"></label>${flex(...filterList.slice(0, 3).map((t) => btn(t, 'inboxTab:' + t, 'chip ' + (v.inbox === t ? 'chosen' : ''))), btn(icon('filter', 16) + (filterList.indexOf(v.inbox) > 2 ? ' ' + v.inbox : ''), 'inboxFilters', 'chip', 'More inbox filters'))}<div id="chatRows">${chatRows()}</div></section>`
+  return head('Messages', '', tools) + `<div class="mailbox ${c ? 'reading' : ''}">${list}${c ? conversation(c) : '<div class="chooseChat">' + art(6) + '<h2>Your conversations</h2>' + info('Choose a chat or start a conversation with an approved connection.') + primary('New message', 'newChat') + inboxLimits() + '</div>'}</div>`
 }
 const inboxLimits = () =>
   '<small class="limits">Fictional messages · local simulation · no encryption</small>'

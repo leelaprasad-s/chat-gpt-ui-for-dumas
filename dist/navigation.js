@@ -442,6 +442,10 @@ function modulePage() {
       .join('')
   )
 }
+function portfolioLogo() {
+  const label = rail ? 'Expand sidebar' : 'Collapse sidebar'
+  return `<button type="button" class="logo portfolioLogo" data-do="rail" aria-expanded="${!rail}" aria-label="DOMUS · ${label}" title="${label}"><img alt="DOMUS" src="assets/domus-logo-${dark() ? 'dark' : 'light'}.svg"></button>`
+}
 function side() {
   const active = Object.hasOwn(folders(), page)
     ? page
@@ -463,13 +467,13 @@ function side() {
     ...(hasHub() ? ['Communities'] : []),
     ...(socialEligible() ? ['Messages'] : []),
   ]
-  return `<div class="side">${logo()}${btn(art(role) + '<span class="grow"><small>Demo workspace</small>' + roles[role] + '</span>' + icon('swap'), 'roles', 'switch', 'Change demo role')}<nav aria-label="Workspace">${link('Overview')}${Object.keys(
+  return `<div class="side">${portfolioLogo()}${btn(art(role) + '<span class="grow"><small>Demo workspace</small>' + roles[role] + '</span>' + icon('swap'), 'roles', 'switch', 'Change demo role')}<nav aria-label="Workspace">${link('Overview')}${Object.keys(
     folders(),
   )
     .map((t) => link(t))
     .join(
       '',
-    )}${shared.length ? '<div class="navLabel">Connect</div>' + shared.map((x) => link(x)).join('') : ''}</nav><div class="foot">${link('Shortcuts')}${btn(icon('home') + '<span>Public site</span>', 'public:home', '', 'Public site')}${btn(icon('rail') + '<span>Collapse sidebar</span>', 'rail', 'desktop', rail ? 'Expand sidebar' : 'Collapse sidebar')}</div></div>`
+    )}${shared.length ? '<div class="navLabel">Connect</div>' + shared.map((x) => link(x)).join('') : ''}</nav><div class="foot">${link('Shortcuts')}${btn(icon('home') + '<span>Public site</span>', 'public:home', '', 'Public site')}</div>${workspaceFooter()}</div>`
 }
 function dock() {
   let a = [
@@ -503,27 +507,6 @@ function dock() {
       .join('') +
     '</nav>'
   )
-}
-function crumbsUI() {
-  const p = parentPage(page)
-  const parts = [
-    ['Overview', roles[role]],
-    ...(p && destinations().includes(p) ? [[p, displayName(p)]] : []),
-    [page, displayName(page)],
-    ...path.map((x, i) => [
-      [page, ...path.slice(0, i + 1)].join('/'),
-      page === 'Communities'
-        ? i === 0
-          ? groupBy(x).title
-          : channelNames[x]
-        : page === 'Messages'
-          ? 'Conversation'
-          : page === 'Work orders'
-            ? b.work[x]?.[0]
-            : x,
-    ]),
-  ]
-  return `<div class="trail">${parts.map(([url, label]) => btn(esc(label), 'go:' + url, 'crumb', label)).join(icon('chevron', 13))}</div>`
 }
 const canFavorite = () =>
   !['Overview', 'Shortcuts'].includes(page) &&

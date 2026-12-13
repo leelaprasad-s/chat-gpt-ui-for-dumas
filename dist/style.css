@@ -1674,3 +1674,214 @@ dialog .between h2 {
     animation-delay: 150ms;
   }
 }
+
+/* Workspace headings and sidebar controls */
+.portfolioHeading {
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  column-gap: 18px;
+}
+.portfolioTitle,
+.portfolioTools,
+.portfolioFooter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.portfolioTitle {
+  align-items: flex-start;
+}
+.portfolioTitle:not(:has([data-do="backPage"])) {
+  flex-shrink: 0;
+}
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+.titleRow h1 {
+  overflow-wrap: anywhere;
+}
+.titleRow .ib {
+  width: 36px;
+  color: var(--soft);
+}
+.portfolioTitle h1 {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+}
+.portfolioTitle p {
+  margin-top: 3px;
+}
+.portfolioTools {
+  gap: clamp(10px, 1.4vw, 24px);
+  justify-content: flex-end;
+}
+.portfolioTools .scope {
+  min-width: min(120px, 100%);
+}
+.portfolioTools > .flex {
+  justify-content: flex-end;
+  gap: 8px;
+  width: max-content;
+}
+@media (min-width: 831px) {
+  .portfolioTitle:has([data-do="backPage"]) + .portfolioTools {
+    flex-shrink: 0;
+  }
+  .portfolioTitle:has([data-do="backPage"]) + .portfolioTools .scope {
+    max-width: clamp(148px, 16vw, 232px);
+  }
+  .portfolioTools > .flex {
+    max-width: clamp(178px, 100vw - 960px, 360px);
+  }
+}
+.portfolioTools .scope span {
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.portfolioTools .btn,
+.portfolioTools .search,
+.portfolioTools .socialMini {
+  flex-shrink: 0;
+}
+.portfolioTools .search {
+  width: clamp(140px, 14vw, 224px);
+  min-height: 42px;
+  padding-inline: 15px 10px;
+  background: var(--card);
+  color: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+.portfolioTools .search:hover {
+  background: var(--wash);
+}
+.portfolioTools kbd {
+  margin-left: auto;
+}
+.portfolioLogo {
+  justify-content: flex-start;
+  align-self: flex-start;
+}
+.portfolioLogo img {
+  flex-shrink: 0;
+}
+.portfolioFooter {
+  flex-shrink: 0;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 12px 2px 16px;
+}
+.portfolioFooter .flex {
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+@media (min-width: 981px) {
+  .compact .side .portfolioLogo img {
+    clip-path: inset(0 77.6% 0 0);
+  }
+  .compact .portfolioFooter,
+  .compact .portfolioFooter .flex {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .compact .portfolioFooter .avatar {
+    margin: 0 0 4px;
+  }
+}
+@media (min-width: 981px) and (max-width: 1120px),
+       (min-width: 831px) and (max-width: 920px) {
+  .portfolioHeading,
+  .portfolioTools {
+    gap: 10px;
+  }
+  .portfolioTools .search {
+    width: 124px;
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .portfolioTools .btn {
+    padding-inline: 11px;
+  }
+  .portfolioTools .scope {
+    gap: 5px;
+  }
+}
+@media (min-width: 981px) and (max-width: 1008px) {
+  .portfolioTools .scope > svg:first-child {
+    display: none;
+  }
+}
+@media (max-width: 980px) {
+  .portfolioTitle {
+    align-items: flex-start;
+    gap: 6px;
+  }
+  dialog .portfolioFooter {
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 830px) {
+  .portfolioHeading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .portfolioTools {
+    flex-wrap: wrap;
+  }
+  .portfolioTools .scope {
+    min-width: min(104px, 100%);
+    margin-right: auto;
+  }
+  .portfolioTools > .flex {
+    width: auto;
+  }
+}
+@media (max-width: 760px) {
+  .portfolioTools .scope {
+    min-width: 80px;
+    flex: 1 1 80px;
+    justify-content: flex-start;
+  }
+  .portfolioTools .search {
+    width: 42px;
+    padding: 0;
+  }
+  .portfolioTools .btn {
+    padding-inline: 12px;
+  }
+  .portfolioFooter {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 410px) {
+  .portfolioTools {
+    gap: 6px;
+  }
+  .portfolioTools .btn {
+    padding-inline: 10px;
+  }
+  .portfolioTools .btn svg {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .portfolioTitle {
+    gap: 4px;
+  }
+  .portfolioTitle .mobile {
+    width: 36px;
+  }
+  .portfolioTools .btn {
+    padding-inline: 8px;
+  }
+  .portfolioTools .scope {
+    gap: 3px;
+  }
+  .portfolioTools {
+    gap: 4px;
+  }
+}
